@@ -1,0 +1,52 @@
+# İstihbarat Masası — bulutta sabah taraması (GitHub Actions)
+# Bu dosyayı Mac'teki program kendisi günceller; elle değiştirmeyin.
+# Program ve arşiv, deponun herkese açık olmayan "veri" taslak sürümünde durur.
+name: Sabah taraması
+
+on:
+  schedule:
+    - cron: "5 3 * * *"    # 06:05 Türkiye saati — brifing ~06:30'da hazır
+    - cron: "50 3 * * *"   # yedek: GitHub ilk çalıştırmayı geciktirir ya da atlarsa
+    - cron: "50 4 * * *"   # ikinci yedek (bugün tarandıysa saniyeler içinde biter)
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "tara: bugün yapılmadıysa tara · zorla: her durumda tara"
+        required: false
+        default: zorla
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: istihbarat-masasi
+  cancel-in-progress: false
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TZ: Europe/Istanbul
+      GITHUB_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Programı indir
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/$GITHUB_REPOSITORY"
+          yetki=(-H "Authorization: Bearer $GITHUB_TOKEN" -H "X-GitHub-Api-Version: 2022-11-28")
+          id=$(curl -fsS "${yetki[@]}" "$api/releases?per_page=100" \
+               | jq -r '[.[] | select(.tag_name == "veri") | .assets[] | select(.name == "kod.zip" or .name == "kod-yeni.zip") | .id][0]')
+          test "$id" != "null"
+          curl -fsSL "${yetki[@]}" -H "Accept: application/octet-stream" "$api/releases/assets/$id" -o kod.zip
+          unzip -q kod.zip -d masa
+
+      - name: Tara, sınıflandır, yayınla
+        working-directory: masa
+        run: python calistir.py bulut --mod "${{ inputs.mod || 'tara' }}"
