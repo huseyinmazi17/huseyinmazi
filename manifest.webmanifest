@@ -1,0 +1,17 @@
+{
+  "name": "İstihbarat Masası",
+  "short_name": "İstihbarat",
+  "description": "Küresel düşünce kuruluşları ve istihbarat kaynaklarından her sabah Türkçe brifing",
+  "lang": "tr",
+  "start_url": "./#/brifing",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#131d30",
+  "theme_color": "#131d30",
+  "icons": [
+    { "src": "simge-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "simge-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "simge-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#131d30">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="İstihbarat">
+<link rel="apple-touch-icon" href="simge-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Küresel İstihbarat Masası — Sabah Brifingi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css?v=5920b5f6f9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2a41'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23f5f3ee' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23c8102e'/%3E%3Cpath d='M16 3v6M16 23v6M3 16h6M23 16h6' stroke='%23f5f3ee' stroke-width='2'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('im_tema'); } catch (e) { /* depo kapalı */ }
+    if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'koyu' : 'acik';
+    document.documentElement.setAttribute('data-tema', t);
+  })();
+</script>
+</head>
+<body>
+<div class="duzen">
+  <aside class="kenar" id="kenar">
+    <a class="marka" href="#/brifing" aria-label="Brifinge dön">
+      <span class="amblem" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="16" r="2.6" fill="#c8102e"/><path d="M16 2.5v7M16 22.5v7M2.5 16h7M22.5 16h7" stroke="currentColor" stroke-width="1.8"/></svg>
+      </span>
+      <span class="marka-yazi"><b>İstihbarat</b><span>Masası</span></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Bölümler"></nav>
+    <div class="kenar-alt" id="kenar-alt"></div>
+  </aside>
+  <main class="ana">
+    <header class="ust">
+      <button class="ikon-dugme menu-ac" id="menu-ac" aria-label="Menüyü aç">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <div class="ust-baslik">
+        <div class="ust-ust" id="ust-ust">Küresel Strateji ve İstihbarat Taraması</div>
+        <h1 id="gorunum-baslik">Sabah Brifingi</h1>
+      </div>
+      <div class="ust-sag">
+        <label class="arama" title="Ara (kısayol: /)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="arama" type="search" placeholder="Başlık, kurum, konu ara…" autocomplete="off" aria-label="Ara">
+          <kbd>/</kbd>
+        </label>
+        <label class="gun-secici" title="Bülten tarihi">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <select id="gun-sec" aria-label="Bülten tarihi"></select>
+        </label>
+        <button class="ikon-dugme" id="tema-dugme" aria-label="Açık / koyu tema" title="Açık / koyu tema">
+          <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+    <section id="icerik" class="icerik" tabindex="-1"></section>
+  </main>
+</div>
+<nav class="alt-menu" id="alt-menu" aria-label="Hızlı geçiş"></nav>
+<div class="perde" id="perde"></div>
+<aside class="cekmece" id="cekmece" role="dialog" aria-modal="true" aria-hidden="true"></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="uygulama.js?v=5370abc4f7"></script>
+<script src="veri/endeks.js" onerror="IM.veriYok()"></script>
+<script>IM.baslat();</script>
+</body>
+</html>
